@@ -4,7 +4,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { IoIosLogIn } from "react-icons/io";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import axios from "axios";
-import api from "../../api/api";
+import api from "../api/api";
 
 
 const Navbar = () => {
