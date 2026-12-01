@@ -2,6 +2,8 @@ import styles from "./SignUp.module.css";
 import axios from 'axios';
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import api from "../../api/api";
+
 
 const SignUp = () => {
 
@@ -21,7 +23,7 @@ const SignUp = () => {
         e.preventDefault();
         console.log(formData);
         try{
-            let resp = await axios.post("http://localhost:3030/users" , formData)
+            let resp = await api.post("/users" , formData)
             // console.log(resp);
             alert("SignUP successfully");
             navigate("/login")

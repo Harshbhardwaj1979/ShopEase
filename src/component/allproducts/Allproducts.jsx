@@ -1,6 +1,7 @@
 import axios from 'axios'
 import styles from "./Allproduct.module.css";
-import  { useEffect, useState } from 'react'
+import  { useEffect, useState } from 'react' 
+import api from "../../api/api";
 
 const Allproducts = () => {
   let [data, setData] = useState([])
@@ -16,7 +17,7 @@ const Allproducts = () => {
 
   async function hanldeCart(cartData) {
 
-    let { data } = await axios.get(`http://localhost:3030/users/${userid}`)
+    let { data } = await api.get(`users/${userid}`)
     let updatedCart = data.cart ? [...data.cart] : []
 
     let existingPro = updatedCart.find( res => res.id === cartData.id)
@@ -26,7 +27,7 @@ const Allproducts = () => {
     } else {
       updatedCart.push({ ...cartData, quantity: 1 })
     }
-    await axios.patch(`http://localhost:3030/users/${userid}`, { cart: updatedCart })
+    await api.patch(`/users/${userid}`, { cart: updatedCart })
     alert("Product Added")
   }
 

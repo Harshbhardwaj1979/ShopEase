@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import styles from "./Cart.module.css";
 import axios from "axios";
+import api from "../../api/api";
+
 
 const Cart = () => {
 
@@ -12,7 +14,7 @@ const Cart = () => {
   useEffect(() => {
       // console.log(userid)
     async function getCartItems() {
-      let { data } = await axios.get(`http://localhost:3030/users/${userid}`);
+      let { data } = await api.get(`/users/${userid}`);
       setUserDetails(data);
       setIsLoading(false);
     }
@@ -21,7 +23,7 @@ const Cart = () => {
   
   const handleRemoveFromCart = async (productid) => {
     try {
-      let { data } = await axios.get(`http://localhost:3030/users/${userid}`);
+      let { data } = await api.get(`/users/${userid}`);
 
       let updatedCart = data.cart ?.map((item) => {
           if (item.id === productid) {
@@ -42,7 +44,7 @@ const Cart = () => {
         })
         .filter((item) => item !== null);
 
-      await axios.patch(`http://localhost:3030/users/${userid}`, {
+      await api.patch(`/users/${userid}`, {
         cart: updatedCart,
       });
       setUserDetails({ ...data, cart: updatedCart });

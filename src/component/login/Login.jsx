@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Styles from "./Login.module.css"
 import axios from 'axios';
 import { useNavigate } from "react-router-dom";
+import api from "../../api/api";
+
 
 const Login = () => {
     let [formData, setFormData] = useState({
@@ -43,7 +45,7 @@ const Login = () => {
 
     useEffect(() => {
         async function userData() {
-            let { data } = await axios.get("http://localhost:3030/users");
+            let { data } = await api.get("/users");
             // console.log(data)
             setAllusers(data)
         }

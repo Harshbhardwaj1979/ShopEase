@@ -4,6 +4,8 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { IoIosLogIn } from "react-icons/io";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import axios from "axios";
+import api from "../../api/api";
+
 
 const Navbar = () => {
   // getting the userId from the local storage
@@ -21,7 +23,7 @@ const Navbar = () => {
   async function handleDeleteProfile() {
     let res = confirm("Do you wants to delete profile")
     if(res) {
-      let res = await axios.delete(`http://localhost:3030/users/${user_id}`)
+      let res = await api.delete(`/users/${user_id}`)
       if (res) {
         alert("Profile Deleted")
         localStorage.removeItem("userid")

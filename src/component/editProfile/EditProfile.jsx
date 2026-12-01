@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import styles from "./EditProfile.module.css";
 import {Navigate, useNavigate, useParams} from "react-router-dom"
 import axios from "axios";
+import api from "../../api/api";
+
+
 
 const EditProfile = () => {
 
@@ -14,7 +17,7 @@ const EditProfile = () => {
 
   useEffect(() => {
     async function getEditUser() {
-      let {data} = await axios.get(`http://localhost:3030/users/${userid}`);
+      let {data} = await api.get(`/users/${userid}`);
       // console.log(data);
       setEditUser(data);
     }
@@ -35,7 +38,7 @@ const EditProfile = () => {
     let res = confirm("Submit ?")
    if(res){
      try{
-      await axios.patch(`http://localhost:3030/users/${userid}`, editUser)
+      await api.patch(`/users/${userid}`, editUser)
       localStorage.removeItem("userid")
       naviagate("/")
     }catch (error){
