@@ -60,9 +60,9 @@ const Login = () => {
                 {/* <br/> */}
                 <form onSubmit={formSubmit}>
 
-                    <input type="text" placeholder="Email" value={formData.email} onChange={handleChange} name="email"></input>
+                    <input type="text" name="email" placeholder="Email" value={formData.email} onChange={handleChange} name="email"></input>
 
-                    <input type="password" placeholder="Password" value={formData.password} onChange={handleChange} name="password"></input>
+                    <input type="password" name="password" placeholder="Password" value={formData.password} onChange={handleChange} name="password"></input>
                     <br />
                     <input id={Styles.btn} type="submit"></input>
                 </form>
