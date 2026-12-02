@@ -47,7 +47,7 @@ const Login = () => {
         async function userData() {
             let { data } = await api.get("/users");
             // console.log(data)
-            setAllusers(data)
+            setAllusers(Array.isArray(data))
         }
         userData()
     }, [])
