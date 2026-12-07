@@ -45,10 +45,15 @@ const Login = () => {
 
     useEffect(() => {
         async function userData() {
-            let { data } = await api.get("/users");
+            try {
+                const { data } = await api.get("/users");
             // console.log(data)
-            setAllusers(Array.isArray(data))
-        }
+            setAllusers(Array.isArray(data) ? data : []);
+            } catch (error) {
+            console.error("Failed to fetch users:",error);
+            setAllusers([]);
+            }
+        }                
         userData()
     }, [])
 
