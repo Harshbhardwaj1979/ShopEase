@@ -44,18 +44,19 @@ const Login = () => {
     // const [allusers, setAllusers] = useState([]);
 
     useEffect(() => {
-        async function userData() {
-            try {
-                const { data } = await api.get("/users");
-            // console.log(data)
-            setAllusers(Array.isArray(data) ? data : []);
-            } catch (error) {
-            console.error("Failed to fetch users:",error);
-            setAllusers([]);
-            }
-        }                
-        userData()
-    }, [])
+  async function userData() {
+    try {
+      console.log("API base URL:", api.defaults.baseURL);
+      const res = await api.get("/users");
+      console.log("status:", res.status, "data:", res.data);
+      setAllusers(Array.isArray(res.data) ? res.data : []);
+    } catch (error) {
+      console.error("Failed to fetch users:", error);
+      setAllusers([]);
+    }
+  }
+  userData();
+}, []);
 
     return (
         <div id={Styles.Login}>
